@@ -1,7 +1,11 @@
 \documentclass[twocolumn]{nestpaper}
-% If you want two work with a single column
-% In generaļ the options are the same as the standard 'article' class
+% If you want to work with a single column
+% In general the options are the same as the standard 'article' class
 %\documentclass{nestpaper}
+
+% Custom TikZ robots (see the "TikZ Support" section)
+\usetikzlibrary{decorations.pathmorphing,decorations.pathreplacing}
+\input{robots}
 
 % This is just to add some dummy text, you can safely remove it
 \usepackage[base,latin]{babel}
@@ -54,7 +58,7 @@
 
 \section{Second}
 \lipsum[9]
-\begin{equation}
+\begin{equation}\label{eq:lj}
   \text{LJ}(x) = 4\epsilon\left(\left(\frac{\delta}{x}\right)^{12} - \left(\frac{\delta}{x}\right)^6\right)
 \end{equation}
 
@@ -82,15 +86,34 @@
 \begin{itemize}
 \item You can use \verb|\argos| to correctly typeset \argos.
 \item This style uses \verb|natbib| to handle citations. You can cite a paper using either \verb|\citet{}|, and you get \citet{Pinciroli:SI2012}, or \verb|\citep{}|, and you get \citep{Pinciroli:SI2012}.
+\item Links get a small symbol: \url{https://www.nestlab.net}. Special characters in URLs are fine: \url{https://example.com/a_b%20c#frag}.
 \end{itemize}
 
+The \verb|inparaenum| environment makes in-paragraph lists. It adds the colon and the final period for you, so this paragraph lists three things
+\begin{inparaenum}
+\item robots
+\item swarms
+\item simulators
+\end{inparaenum}
+
+\section{Theorems}
+Theorem-like environments use the standard \verb|amsthm| syntax.
+\begin{theorem}[Lennard-Jones minimum]\label{thm:lj}
+  The potential in Eq.~\eqref{eq:lj} has its minimum at $x = 2^{1/6}\delta$.
+\end{theorem}
+\begin{proof}
+  Set the derivative to zero and solve for $x$.
+\end{proof}
+\begin{definition}
+  A \emph{swarm} is a large group of simple robots.
+\end{definition}
+Theorem~\ref{thm:lj} is a classic result.
+
 \section{TikZ Support}
-\input{robots}
 If you use TikZ, there are a few custom shapes you can use.
 
 \begin{figure}[t]
   \centering
-  \usetikzlibrary{decorations.pathmorphing,decorations.pathreplacing}
   \begin{tikzpicture}
     % Robots
     \draw (0,0) pic [fill=nestblue, pic text={blue}] (blue robot) {ground robot right};
